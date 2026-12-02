@@ -1,0 +1,6 @@
+__pycache__/
+.ipynb_checkpoints/
+nlp4ecology2026/notebooks/outputs/
+*.pgf
+.DS_Store
+nlp4ecology2026/figures/

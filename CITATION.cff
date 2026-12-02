@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use these data or the Green Early Detection score, please cite the papers below."
+title: "MentalRiskES green evaluation: energy and carbon emissions of MentalRiskES 2023-2025 systems"
+type: dataset
+license: CC-BY-4.0
+authors:
+  - family-names: "Mármol-Romero"
+    given-names: "Alba María"
+  - family-names: "Moreno-Muñoz"
+    given-names: "Adrián"
+  - family-names: "Plaza-del-Arco"
+    given-names: "Flor Miriam"
+  - family-names: "Molina-González"
+    given-names: "M. Dolores"
+  - family-names: "Montejo-Ráez"
+    given-names: "Arturo"
+preferred-citation:
+  type: conference-paper
+  title: "Introducing a Green Leaderboard for Sustainable Risk Prediction in Streaming NLP Shared Tasks"
+  authors:
+    - family-names: "Mármol-Romero"
+      given-names: "Alba María"
+    - family-names: "Moreno Muñoz"
+      given-names: "Adrián"
+    - family-names: "Montejo-Raez"
+      given-names: "Arturo"
+  collection-title: "Proceedings of the 2nd Workshop on Ecology, Environment, and Natural Language Processing (NLP4Ecology)"
+  publisher:
+    name: "European Language Resources Association"
+  conference:
+    name: "NLP4Ecology @ LREC 2026"
+    city: "Palma de Mallorca"
+    country: "ES"
+  year: 2026
+  month: 5
+  start: 144
+  end: 153
+  doi: "10.63317/3cbext6ixjh2"
+  url: "https://aclanthology.org/2026.nlp4ecology-1.13/"
+references:
+  - type: conference-paper
+    title: "Environmental Impact Measurement in the MentalRiskES Evaluation Campaign"
+    authors:
+      - family-names: "Mármol-Romero"
+        given-names: "Alba María"
+      - family-names: "Moreno-Muñoz"
+        given-names: "Adrián"
+      - family-names: "Plaza-Del-Arco"
+        given-names: "Flor Miriam"
+      - family-names: "Molina-González"
+        given-names: "M. Dolores"
+      - family-names: "Montejo-Ráez"
+        given-names: "Arturo"
+    collection-title: "Proceedings of the Second International Workshop Towards Digital Language Equality (TDLE): Focusing on Sustainability @ LREC-COLING 2024"
+    publisher:
+      name: "ELRA and ICCL"
+    conference:
+      name: "TDLE @ LREC-COLING 2024"
+      city: "Torino"
+      country: "IT"
+    year: 2024
+    month: 5
+    start: 61
+    end: 72
+    url: "https://aclanthology.org/2024.tdle-1.6/"
