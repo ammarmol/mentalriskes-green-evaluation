@@ -9,6 +9,9 @@ the code of the two papers that analyse them:
 | **Environmental Impact Measurement in the MentalRiskES Evaluation Campaign** · Mármol-Romero, Moreno-Muñoz, Plaza-Del-Arco, Molina-González, Montejo-Ráez · [ACL Anthology](https://aclanthology.org/2024.tdle-1.6/) · [PDF](https://aclanthology.org/2024.tdle-1.6.pdf) | TDLE @ LREC-COLING 2024, pp. 61–72 | [`tdle2024/`](tdle2024/) |
 | **Introducing a Green Leaderboard for Sustainable Risk Prediction in Streaming NLP Shared Tasks** · Mármol-Romero, Moreno Muñoz, Montejo-Raez · [ACL Anthology](https://aclanthology.org/2026.nlp4ecology-1.13/) · [PDF](https://aclanthology.org/2026.nlp4ecology-1.13.pdf) · DOI [10.63317/3cbext6ixjh2](https://doi.org/10.63317/3cbext6ixjh2) | NLP4Ecology @ LREC 2026, pp. 144–153 | [`nlp4ecology2026/`](nlp4ecology2026/) |
 
+**Project page:** https://ammarmol.github.io/mentalriskes-green-evaluation/ explains both papers in plain language,
+with their figures and an interactive Green Leaderboard.
+
 MentalRiskES is an early-risk detection task: systems read users' messages round by round and
 must raise an alert as early as possible. In every round, participants also reported the
 resources their system used, measured with [CodeCarbon](https://codecarbon.io/). These tables
@@ -19,6 +22,7 @@ No messages and no user data are included. Each row describes one submitted run.
 ## Layout
 
 ```
+docs/                        project page (GitHub Pages): index.html and figures
 tdle2024/                    MentalRiskES 2023 (paper of 2024)
 ├── data/task{1a,1b,2a,2b,2c,2d,3a,3b}.csv   one table per subtask
 ├── data/energy_per_round_task1a.csv         energy per round of each task 1a run

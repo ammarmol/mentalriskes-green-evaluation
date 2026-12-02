@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MentalRiskES Green Evaluation</title>
+<meta name="description" content="Energy and carbon emissions of the systems submitted to the MentalRiskES shared task (IberLEF 2023–2025), and the Green Early Detection leaderboard.">
+<style>
+:root {
+  --bg: #fbfbf8; --surface: #ffffff; --ink: #1d2420; --muted: #5b655f; --line: #e3e6e1;
+  --accent: #1f7a4d; --accent-soft: #e6f2ea; --warn: #8a5a00; --warn-soft: #fdf3dc;
+  --code: #f3f4f1; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121614; --surface: #1a201d; --ink: #e6ebe7; --muted: #9aa69f; --line: #2b332f;
+    --accent: #5cc48d; --accent-soft: #1d3327; --warn: #f0c46b; --warn-soft: #3a2f17;
+    --code: #222a26; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121614; --surface: #1a201d; --ink: #e6ebe7; --muted: #9aa69f; --line: #2b332f;
+  --accent: #5cc48d; --accent-soft: #1d3327; --warn: #f0c46b; --warn-soft: #3a2f17;
+  --code: #222a26; --shadow: none;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.65 "Source Serif 4", Georgia, "Times New Roman", serif; }
+h1, h2, h3, nav, .btn, .meta, table, .eyebrow, figcaption, .stat, label, select, .tag {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; gap: 18px; align-items: center; height: 52px; overflow-x: auto; white-space: nowrap; }
+nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+nav a:hover { color: var(--accent); }
+nav .brand { color: var(--ink); font-weight: 700; margin-right: auto; }
+header { padding: 56px 0 28px; text-align: center; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 10px 0 14px; letter-spacing: -.01em; }
+.sub { font-size: 19px; color: var(--muted); max-width: 720px; margin: 0 auto 22px; }
+.meta { font-size: 15px; color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 600; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 6px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
+  background: var(--ink); color: var(--bg); text-decoration: none; font-size: 14px; font-weight: 600; }
+.btn.alt { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.btn:hover { opacity: .88; }
+section { padding: 40px 0; border-top: 1px solid var(--line); }
+h2 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.01em; }
+h3 { font-size: 19px; margin: 28px 0 8px; }
+.lead { color: var(--muted); margin-top: 0; }
+.tldr { background: var(--accent-soft); border-radius: 14px; padding: 18px 22px; margin: 26px 0 0; }
+.tldr b { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+.stat .n { font-size: 26px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.stat .l { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.paper-card { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0 6px; box-shadow: var(--shadow); }
+.tag { font-size: 12px; font-weight: 700; background: var(--accent-soft); color: var(--accent); padding: 2px 10px; border-radius: 999px; }
+.paper-card .t { font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; font-size: 15px; }
+.paper-card .v { color: var(--muted); font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+figure { margin: 22px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
+figure img { width: 100%; height: auto; display: block; border-radius: 6px; background: #fff; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+figcaption b { color: var(--ink); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.grid2 figure, .grid3 figure { margin: 0; }
+@media (max-width: 720px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+.takeaways { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
+.takeaways li { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: 10px 14px; }
+.formula { background: var(--code); border-radius: 10px; padding: 14px 18px; margin: 14px 0;
+  font: 15px/1.9 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; }
+.formula .c { color: var(--muted); }
+.callout { background: var(--warn-soft); border-radius: 10px; padding: 12px 16px; font-size: 15px; margin: 16px 0; }
+.callout b { color: var(--warn); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 16px 0 10px; }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
+select, input[type=range] { font-size: 14px; }
+select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+input[type=range] { width: 180px; accent-color: var(--accent); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { background: var(--code); font-weight: 600; position: sticky; top: 0; }
+td.l, th.l { text-align: left; }
+tr:last-child td { border-bottom: none; }
+.up { color: var(--accent); font-weight: 600; }
+.down { color: #c0392b; font-weight: 600; }
+:root[data-theme="dark"] .down { color: #ff8a7a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .down { color: #ff8a7a; } }
+.bar { display: inline-block; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-right: 6px; }
+pre.bib { background: var(--code); border-radius: 10px; padding: 14px 16px; font-size: 13px; overflow-x: auto; margin: 8px 0 0; }
+.bibhead { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+.copy { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+footer { padding: 30px 0 50px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">MentalRiskES · Green</a>
+  <a href="#overview">Overview</a>
+  <a href="#tdle2024">2024 paper</a>
+  <a href="#nlp4ecology2026">2026 paper</a>
+  <a href="#leaderboard">Leaderboard</a>
+  <a href="#conclusions">Conclusions</a>
+  <a href="#citation">Cite</a>
+</div></nav>
+
+<header id="top"><div class="wrap">
+  <div class="eyebrow">IberLEF 2023 – 2025 · Early risk detection in Spanish</div>
+  <h1>How much energy does early mental-health risk detection cost?</h1>
+  <p class="sub">We measured the energy and CO<sub>2</sub> of every system submitted to MentalRiskES and propose a leaderboard that rewards systems that are accurate, early <em>and</em> efficient.</p>
+  <p class="meta"><b>Alba María Mármol-Romero</b>, <b>Adrián Moreno-Muñoz</b>, Flor Miriam Plaza-del-Arco, M. Dolores Molina-González, <b>Arturo Montejo-Ráez</b><br>
+  SINAI, CEATIC, Universidad de Jaén · Bocconi University</p>
+  <div class="btns">
+    <a class="btn" href="https://aclanthology.org/2024.tdle-1.6/">📄 Paper · TDLE 2024</a>
+    <a class="btn" href="https://aclanthology.org/2026.nlp4ecology-1.13/">📄 Paper · NLP4Ecology 2026</a>
+    <a class="btn alt" href="https://github.com/ammarmol/mentalriskes-green-evaluation">💻 Code &amp; data</a>
+    <a class="btn alt" href="#leaderboard">🌱 Green Leaderboard</a>
+  </div>
+  <div class="tldr"><b>TL;DR.</b> Across three editions of MentalRiskES, the energy used per prediction varies by almost five orders of magnitude, yet the best systems are not always the most expensive ones. Large language models usually consume the most. Simple models can be as accurate and as early. When efficiency is added to the ranking, about three in four runs change position.</div>
+</div></header>
+
+<section id="overview"><div class="wrap">
+  <h2>Overview</h2>
+  <p class="lead">What MentalRiskES is, and what was measured.</p>
+  <p><b>MentalRiskES</b> is a shared task at IberLEF on the <em>early</em> detection of mental-health risks in Spanish Telegram conversations. A system receives a user's messages one round at a time and must decide, as soon as possible, whether the user is at risk. Eating disorders, depression and anxiety were the targets in 2023. Depression and anxiety, with their contexts, and suicidal ideation were the targets in 2024. Gambling disorder was the target in 2025.</p>
+  <p>Systems are judged on two things: <b>how well</b> they classify (Macro-F1) and <b>how early</b> they raise the alarm (ERDE30, an error that grows the later a correct alert arrives). Since 2023, MentalRiskES has also asked every team to run <a href="https://codecarbon.io/">CodeCarbon</a> while predicting and to send, with each round, the compute time, the energy used by CPU, GPU and RAM, the estimated CO<sub>2</sub> emissions and their hardware. This makes it one of the few shared tasks where the environmental cost of every submitted system is known.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">3</div><div class="l">editions (2023, 2024, 2025)</div></div>
+    <div class="stat"><div class="n">182</div><div class="l">runs with valid metrics and emissions</div></div>
+    <div class="stat"><div class="n">~10<sup>5</sup>×</div><div class="l">range of energy per prediction across runs</div></div>
+    <div class="stat"><div class="n">76%</div><div class="l">of runs change position under the green ranking</div></div>
+  </div>
+  <p>Two papers use these data. The first looks at the 2023 edition in detail. The second turns the measurements into a single score and re-ranks all three editions.</p>
+</div></section>
+
+<section id="tdle2024"><div class="wrap">
+  <h2>1 · Environmental impact of MentalRiskES 2023</h2>
+  <div class="paper-card"><span class="tag">TDLE @ LREC-COLING 2024</span><span class="t">Environmental Impact Measurement in the MentalRiskES Evaluation Campaign</span><span class="v">pp. 61–72 · <a href="https://aclanthology.org/2024.tdle-1.6/">Anthology</a> · <a href="https://aclanthology.org/2024.tdle-1.6.pdf">PDF</a></span></div>
+
+  <h3>The question</h3>
+  <p>16 teams submitted more than 130 runs to MentalRiskES 2023, from Naive Bayes classifiers to large language models such as MarIA, RoBERTuito or BERTIN. Do the bigger models pay off? We grouped the runs by model type (classical ML, deep learning, LLM) and compared, subtask by subtask, their scores with the energy and emissions they reported.</p>
+
+  <h3>What we found</h3>
+  <figure>
+    <img src="assets/2024_task1a_rank.png" alt="Mirrored bar chart of Macro-F1 and ERDE30 per run in task 1a">
+    <figcaption><b>Eating disorders, binary detection (task 1a).</b> Macro-F1 (left) and ERDE30 (right, lower is better) of each run, coloured by model type. The best run is a classical Naive Bayes model (blue, F1 0.966, ERDE30 0.018). It beats every LLM (red) on both metrics.</figcaption>
+  </figure>
+  <div class="grid2">
+    <figure>
+      <img src="assets/2024_task1a_box_energy.png" alt="Box plot of energy per prediction by model type, task 1a">
+      <figcaption><b>Energy per prediction by model type (task 1a).</b> Classical ML and DL runs stay close to zero. LLM runs have the widest spread and all the extreme values.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/2024_task2a_box.png" alt="Box plot of energy per prediction by model type, task 2a">
+      <figcaption><b>The same for depression (task 2a).</b> The pattern repeats: LLMs consume far more energy per round than any other family.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="assets/2024_task1a_all.png" alt="Scatter plot of Macro-F1 against energy, bubble size by emissions">
+    <figcaption><b>Performance against energy (task 1a).</b> Each bubble is a run. Its size and colour show its CO<sub>2</sub> emissions. The two runs that use the most energy are not the most accurate. Several runs reach a high F1 with almost no energy.</figcaption>
+  </figure>
+
+  <ul class="takeaways">
+    <li><b>Performance is not tied to complexity.</b> Some classical ML systems with a very low footprint got the best results.</li>
+    <li><b>LLMs are the most energy-hungry,</b> and they lead the emissions in most subtasks. But some LLM-based systems still had low emissions, so a careful use of large models is possible.</li>
+    <li><b>Energy and emissions are not the same thing.</b> Similar systems reported very different emissions. Where and on what hardware a model runs matters: a cleaner electricity mix lowers the CO<sub>2</sub> of the same energy.</li>
+  </ul>
+  <div class="callout"><b>Caveat.</b> The figures are self-reported by the teams, and CodeCarbon's emission estimates depend on the location it detects. The comparison is indicative, not an exact audit.</div>
+</div></section>
+
+<section id="nlp4ecology2026"><div class="wrap">
+  <h2>2 · A Green Leaderboard for streaming NLP</h2>
+  <div class="paper-card"><span class="tag">NLP4Ecology @ LREC 2026</span><span class="t">Introducing a Green Leaderboard for Sustainable Risk Prediction in Streaming NLP Shared Tasks</span><span class="v">pp. 144–153 · <a href="https://aclanthology.org/2026.nlp4ecology-1.13/">Anthology</a> · <a href="https://aclanthology.org/2026.nlp4ecology-1.13.pdf">PDF</a> · DOI <a href="https://doi.org/10.63317/3cbext6ixjh2">10.63317/3cbext6ixjh2</a></span></div>
+
+  <h3>The idea</h3>
+  <p>Leaderboards rank systems by performance only. In early detection, a model runs again with every new message, so its cost adds up over time. The <b>Green Early Detection score (GED)</b> puts accuracy, earliness and efficiency in one number, in three simple steps:</p>
+  <div class="formula">
+    P &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= Macro-F1 × (1 − ERDE30) &nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># good and early, in [0, 1]</span><br>
+    E &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 1 − (X − X<sub>min</sub>) / (X<sub>max</sub> − X<sub>min</sub>) <span class="c"># efficiency within the same year, 1 = cheapest</span><br>
+    GED &nbsp;&nbsp;= α · P + (1 − α) · E &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># α = 0.7 in the paper</span>
+  </div>
+  <p>X is either the mean <b>CO<sub>2</sub></b> per prediction (<b>GED<sub>CO2</sub></b>, for the global footprint) or the mean <b>energy</b> per prediction (<b>GED<sub>energy</sub></b>, for on-device use, where battery matters). Efficiency is normalised within each year, because each edition has its own data and its own pool of systems.</p>
+
+  <h3>Performance does not need high energy</h3>
+  <div class="grid2">
+    <figure>
+      <img src="assets/2026_fig1_pareto_f1_energy.png" alt="Pareto frontier of Macro-F1 against energy">
+      <figcaption><b>Macro-F1 vs. energy (Fig. 1).</b> The dashed line is the Pareto frontier: no run is both cheaper and better than the runs on it. Its upper left part reaches high F1 with tiny energy budgets.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/2026_fig2_pareto_erde_energy.png" alt="Pareto frontier of ERDE30 against energy">
+      <figcaption><b>ERDE30 vs. energy (Fig. 2).</b> Early detection (low ERDE30) is reached by runs that use little energy. Earliness does not require heavy models.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/2026_fig3_pareto_f1_emissions.png" alt="Pareto frontier of Macro-F1 against CO2">
+      <figcaption><b>Macro-F1 vs. CO<sub>2</sub> (Fig. 3).</b> Low-emission runs come close to the most accurate ones.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/2026_fig4_pareto_erde_emissions.png" alt="Pareto frontier of ERDE30 against CO2">
+      <figcaption><b>ERDE30 vs. CO<sub>2</sub> (Fig. 4).</b> Many of the earliest detectors emit little. Carbon efficiency and timeliness do not conflict.</figcaption>
+    </figure>
+  </div>
+  <p>Energy and emissions span several orders of magnitude between teams. Beyond a certain point, extra model complexity brings little extra performance. This is a case of diminishing returns, and it matters when a model has to run continuously.</p>
+
+  <h3>Which models do teams use?</h3>
+  <figure>
+    <img src="assets/2026_fig5_family_evolution.png" alt="Stacked area chart of model families per year">
+    <figcaption><b>Model families per edition (Fig. 5).</b> Transformers dominate every year, but their share drops slightly while hybrid (Transformer + ML or DL) and lightweight approaches grow.</figcaption>
+  </figure>
+
+  <h3>Who reaches the top?</h3>
+  <div class="grid3">
+    <figure><img src="assets/2026_fig6_top10_macro_f1.png" alt="Top 10 by Macro-F1"><figcaption><b>Top-10 by Macro-F1</b></figcaption></figure>
+    <figure><img src="assets/2026_fig7_top10_ged_co2.png" alt="Top 10 by GED CO2"><figcaption><b>Top-10 by GED<sub>CO2</sub></b></figcaption></figure>
+    <figure><img src="assets/2026_fig8_top10_ged_energy.png" alt="Top 10 by GED energy"><figcaption><b>Top-10 by GED<sub>energy</sub></b></figcaption></figure>
+  </div>
+  <p>Model families among the 10 best runs of each year, under each ranking. With the green scores, ML systems gain ground in 2025 (from 4 to 6 of the 10). In 2023 and 2024 the composition barely changes, because the top performers there were already efficient.</p>
+  <div class="callout"><b>Note.</b> These Top-10 charts are computed as the paper describes, from the 10 runs with the highest GED. The versions printed in the paper (Figs. 7–8) were made with a different selection, and they differ. The GED scores, leaderboards and Tables 1–3 are not affected. See the <a href="https://github.com/ammarmol/mentalriskes-green-evaluation#note-on-figures-7-and-8-of-the-2026-paper">repository README</a>.</div>
+
+  <ul class="takeaways">
+    <li><b>The green ranking reshapes the leaderboard.</b> About 76% of the runs change position, and the winner changes in 3 of the 9 tasks. The largest reshuffle is in 2025 task 1.</li>
+    <li><b>Efficient systems are undervalued</b> by performance-only rankings. Lightweight ML and compact or hybrid models stay competitive while using much less energy.</li>
+    <li><b>CO<sub>2</sub> and energy mostly agree,</b> but not always. In harder tasks (e.g. 2023 task 2c) a run can be carbon-efficient and still energy-hungry, so both views are useful.</li>
+  </ul>
+</div></section>
+
+<section id="leaderboard"><div class="wrap">
+  <h2>🌱 Green Leaderboard explorer</h2>
+  <p class="lead">Pick an edition and a task, and move α to change the weight of performance against efficiency. The scores are recomputed in your browser with the same formula as <code>green_leaderboard.py</code>.</p>
+  <div class="controls">
+    <label>Year <select id="year"></select></label>
+    <label>Task <select id="task"></select></label>
+    <label>Rank by <select id="score"><option value="co2">GED (CO₂)</option><option value="energy">GED (energy)</option><option value="f1">Macro-F1 (official)</option></select></label>
+    <label>α (weight of P): <span id="alphav">0.70</span><input id="alpha" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+  </div>
+  <div class="tablewrap"><table id="lb"><thead></thead><tbody></tbody></table></div>
+  <p class="meta" style="margin-top:10px">Δ = places gained (▲) or lost (▼) with respect to the official Macro-F1 rank. α = 1 gives a ranking by P only; α = 0 gives a ranking by efficiency only. Runs without valid metrics or emissions, or with an unknown model family, are not scored.</p>
+</div></section>
+
+<section id="conclusions"><div class="wrap">
+  <h2>Conclusions</h2>
+  <ul class="takeaways">
+    <li><b>Bigger is not better by default.</b> In all three editions, small and hybrid models reach accuracy and earliness close to the best runs at a fraction of the energy.</li>
+    <li><b>What gets measured gets rewarded.</b> Performance-only leaderboards push teams towards heavy systems even when the gain is marginal. Adding efficiency to the ranking makes the whole design space visible.</li>
+    <li><b>It is easy to do.</b> Asking teams to log CodeCarbon with each submission cost little, and it made all of this analysis possible. We encourage other shared tasks, especially streaming ones, to report energy and emissions and to publish a green ranking next to the official one.</li>
+    <li><b>Next steps:</b> add latency and memory as efficiency indicators, and normalise for the very different hardware teams use.</li>
+  </ul>
+</div></section>
+
+<section id="citation"><div class="wrap">
+  <h2>Citation</h2>
+  <div class="bibhead"><b>NLP4Ecology 2026 (Green Leaderboard)</b><button class="copy" data-target="bib1">Copy</button></div>
+  <pre class="bib" id="bib1">@inproceedings{marmol-romero-etal-2026-introducing,
+    title = "Introducing a Green Leaderboard for Sustainable Risk Prediction in Streaming {NLP} Shared Tasks.",
+    author = "M{\'a}rmol-Romero, Alba Mar{\'i}a  and
+      Moreno Mu{\~n}oz, Adri{\'a}n  and
+      Montejo-Raez, Arturo",
+    booktitle = "Proceedings of the 2nd Workshop on Ecology, Environment, and Natural Language Processing (NLP4Ecology)",
+    month = may,
+    year = "2026",
+    address = "Palma de Mallorca, Spain",
+    publisher = "European Language Resources Association",
+    url = "https://aclanthology.org/2026.nlp4ecology-1.13/",
+    doi = "10.63317/3cbext6ixjh2",
+    pages = "144--153"
+}</pre>
+  <div class="bibhead"><b>TDLE 2024 (MentalRiskES 2023 analysis)</b><button class="copy" data-target="bib2">Copy</button></div>
+  <pre class="bib" id="bib2">@inproceedings{marmol-romero-etal-2024-environmental,
+    title = "Environmental Impact Measurement in the {M}ental{R}isk{ES} Evaluation Campaign",
+    author = "M{\'a}rmol-Romero, Alba Mar{\'i}a  and
+      Moreno-Mu{\~n}oz, Adri{\'a}n  and
+      Plaza-Del-Arco, Flor Miriam  and
+      Molina-Gonz{\'a}lez, M. Dolores  and
+      Montejo-R{\'a}ez, Arturo",
+    booktitle = "Proceedings of the Second International Workshop Towards Digital Language Equality ({TDLE}): Focusing on Sustainability @ {LREC}-{COLING} 2024",
+    month = may,
+    year = "2024",
+    address = "Torino, Italia",
+    publisher = "ELRA and ICCL",
+    url = "https://aclanthology.org/2024.tdle-1.6/",
+    pages = "61--72"
+}</pre>
+</div></section>
+
+<footer><div class="wrap">
+  Data and code: <a href="https://github.com/ammarmol/mentalriskes-green-evaluation">github.com/ammarmol/mentalriskes-green-evaluation</a> · data under CC BY 4.0, code under MIT.<br>
+  We thank all the MentalRiskES participants who reported the resources used by their systems.
+</div></footer>
+
+<script>
+const DATA = {"columns":["year","task","Rank","Team","Run","Algoritmo","Macro_F1","ERDE30","P","emissions_mean","energy_consumed_mean","E_CO2","E_energy"],"rows":[[2023,"Task 1a",1,"CIMAT-NLP-GTO",0,"ML",0.966,0.018,0.9486119999999999,0.0002555300586886,0.0005232439865825,0.9605211544316775,0.9631911405020024],[2023,"Task 1a",2,"UMUTeam",0,"Transformer",0.918,0.113,0.814266,7.00598184600365e-08,3.68735886631771e-07,0.9999977060857232,0.9999945008360469],[2023,"Task 1a",3,"UNSL",1,"LLM",0.913,0.045,0.871915,2.7820709163574e-05,6.26058377906e-05,0.9957093636949343,0.9956138488842285],[2023,"Task 1a",4,"UMUTeam",1,"Transformer",0.904,0.116,0.7991360000000001,7.00598184600365e-08,3.68735886631771e-07,0.9999977060857232,0.9999945008360469],[2023,"Task 1a",5,"VICOM-nlp",2,"Transformer",0.879,0.07,0.8174699999999999,4.71470730926734e-05,0.0002481424899614,0.9927228366170892,0.9825545727836161],[2023,"Task 1a",6,"VICOM-nlp",1,"Transformer",0.859,0.085,0.785985,4.65667700097489e-05,0.0002450882632092,0.9928125115749276,0.9827695491236772],[2023,"Task 1a",7,"VICOM-nlp",0,"Transformer",0.85,0.111,0.75565,4.56257753511306e-05,0.0002401356597427,0.992957924650992,0.9831181455617887],[2023,"Task 1a",8,"CIMAT-NLP-GTO",1,"Transformer",0.847,0.065,0.791945,0.0002555300586886,0.0005232439865825,0.9605211544316775,0.9631911405020024],[2023,"Task 1a",9,"plncmm",0,"Classical ML",0.827,0.074,0.765802,8.112685148815e-06,2.2345043013855e-05,0.9987548691809549,0.9984476654313525],[2023,"Task 1a",10,"CIMAT-NLP",1,"Transformer",0.82,0.088,0.74784,0.0035756272620234,0.0073217431746234,0.4474624003269896,0.4846685578875266],[2023,"Task 1a",11,"CIMAT-NLP",0,"Transformer",0.806,0.082,0.7399080000000001,0.0035265730468703,0.0072212958017111,0.4550428092634369,0.4917386971893575],[2023,"Task 1a",12,"NLP-UNED",0,"DL",0.76,0.118,0.67032,1.62294971582205e-06,8.541840609588e-06,0.9997577360766517,0.9994192245770033],[2023,"Task 1a",13,"UNSL",0,"LLM",0.751,0.105,0.672145,2.7744974170898e-05,6.2435408897554e-05,0.995721067117637,0.9956258447779981],[2023,"Task 1a",14,"NLP-UNED",1,"DL",0.749,0.196,0.6021960000000001,1.62294971582205e-06,8.541840609588e-06,0.9997577360766517,0.9994192245770033],[2023,"Task 1a",15,"Xabi IXA",1,"DL",0.733,0.152,0.6215839999999999,6.51181039995799e-06,3.4272686315574e-05,0.9990022543488654,0.9976081203318572],[2023,"Task 1a",16,"CIMAT-NLP-GTO",2,"Transformer",0.715,0.119,0.629915,0.0002555300586886,0.0005232439865825,0.9605211544316775,0.9631911405020024],[2023,"Task 1a",17,"Xabi IXA",2,"DL",0.709,0.237,0.540967,6.51181039995799e-06,3.4272686315574e-05,0.9990022543488654,0.9976081203318572],[2023,"Task 1a",18,"Xabi IXA",0,"LLM",0.689,0.211,0.543621,6.51181039995799e-06,3.4272686315574e-05,0.9990022543488654,0.9976081203318572],[2023,"Task 1a",19,"I2C-UHU",0,"LLM",0.641,0.152,0.543568,0.0003188600116655,0.0009130471987978,0.9507346979570896,0.9357542555864604],[2023,"Task 1a",20,"UPM",0,"LLM",0.349,0.233,0.267683,1.5085877723624e-05,7.9399356440136e-05,0.9976772930512651,0.9944318118355963],[2023,"Task 1a",20,"UPM",1,"LLM",0.349,0.233,0.267683,1.5085877723624e-05,7.9399356440136e-05,0.9976772930512651,0.9944318118355963],[2023,"Task 1a",20,"UPM",2,"LLM",0.349,0.233,0.267683,1.5085877723624e-05,7.9399356440136e-05,0.9976772930512651,0.9944318118355963],[2023,"Task 2a",1,"UMUTeam",0,"Transformer",0.737,0.358,0.473154,5.52154788711367e-08,2.90607783532298e-07,1.0,1.0],[2023,"Task 2a",2,"UNSL",1,"LLM",0.733,0.148,0.624516,2.00781213701759e-05,4.51824431307819e-05,0.9969058354255924,0.9968402207024666],[2023,"Task 2a",3,"UNSL",0,"LLM",0.731,0.188,0.593572,2.00633593855469e-05,4.5149223761366e-05,0.9969081166134547,0.9968425588977073],[2023,"Task 2a",4,"TextualTherapists",1,"Classical ML",0.729,0.161,0.6116309999999999,3.227435367643e-06,1.6986501934967e-05,0.999509792911411,0.9988248343983837],[2023,"Task 2a",5,"SINAI-SELA",0,"LLM",0.72,0.14,0.6192,9.1673193718344e-06,2.02538634443537e-05,0.9985918952415307,0.998594856248124],[2023,"Task 2a",6,"UMUTeam",1,"Transformer",0.705,0.371,0.443445,5.52154788711367e-08,2.90607783532298e-07,1.0,1.0],[2023,"Task 2a",7,"SINAI-SELA",1,"LLM",0.675,0.159,0.567675,9.1673193718344e-06,2.02538634443537e-05,0.9985918952415307,0.998594856248124],[2023,"Task 2a",8,"TextualTherapists",0,"Classical ML",0.651,0.168,0.541632,3.227435367643e-06,1.6986501934967e-05,0.999509792911411,0.9988248343983837],[2023,"Task 2a",9,"NLP-UNED",1,"DL",0.648,0.207,0.513864,1.64417332205699e-06,8.653543800302e-06,0.9997544563663585,0.9994113621800494],[2023,"Task 2a",10,"CIMAT-NLP",1,"LLM",0.645,0.187,0.524385,0.0040617633026595,0.0083171945952091,0.3723391927643849,0.4146022136149776],[2023,"Task 2a",11,"CIMAT-NLP-GTO",0,"ML",0.635,0.175,0.523875,0.0001199426806089,0.0002456043202326,0.9814736407625053,0.9827332256745183],[2023,"Task 2a",12,"VICOM-nlp",2,"Transformer",0.631,0.173,0.521837,3.785005387534e-05,0.0001992108098702,0.9941595165708391,0.9859987026248163],[2023,"Task 2a",13,"CIMAT-NLP-GTO",1,"Transformer",0.621,0.187,0.504873,0.0001199426806089,0.0002456043202326,0.9814736407625053,0.9827332256745183],[2023,"Task 2a",14,"NLP-UNED",0,"DL",0.617,0.212,0.486196,1.64417332205699e-06,8.653543800302e-06,0.9997544563663585,0.9994113621800494],[2023,"Task 2a",15,"VICOM-nlp",1,"Transformer",0.616,0.183,0.5032719999999999,3.8636674105052e-05,0.0002033509163423,0.9940379591674582,0.9857072950087334],[2023,"Task 2a",16,"GetitDone",0,"LLM",0.609,0.24,0.46284,2.24653720616106e-07,9.45027589970417e-05,0.9999738164975652,0.9933687361481696],[2023,"Task 2a",17,"CIMAT-NLP-GTO",2,"Transformer",0.602,0.199,0.48220199999999996,0.0001199426806089,0.0002456043202326,0.9814736407625053,0.9827332256745183],[2023,"Task 2a",18,"VICOM-nlp",0,"Transformer",0.559,0.201,0.446641,4.1308108579978e-05,0.0002174110977893,0.9936251390723112,0.9847176480069537],[2023,"Task 2a",19,"NLPUTB",0,"Classical ML",0.554,0.356,0.35677600000000004,0.0003740650678258,0.0017167249473591,0.9422037919024615,0.879186189430353],[2023,"Task 2a",19,"NLPUTB",1,"Classical ML",0.554,0.356,0.35677600000000004,0.0003740650678258,0.0017167249473591,0.9422037919024615,0.879186189430353],[2023,"Task 2a",19,"NLPUTB",2,"Classical ML",0.554,0.356,0.35677600000000004,0.0003740650678258,0.0017167249473591,0.9422037919024615,0.879186189430353],[2023,"Task 2a",22,"TextualTherapists",2,"Classical ML",0.537,0.205,0.42691500000000004,3.227435367643e-06,1.6986501934967e-05,0.999509792911411,0.9988248343983837],[2023,"Task 2a",23,"plncmm",0,"Classical ML",0.434,0.224,0.33678400000000003,1.24827359855602e-05,3.43816217949357e-05,0.9980795597847654,0.9976004527444263],[2023,"Task 2a",24,"SPIN",1,"LLM",0.34,0.242,0.25772,0.0025912380453396,0.0136380949754718,0.5995812914722831,0.04008264372570414],[2023,"Task 2a",25,"CIMAT-NLP",0,"LLM",0.337,0.249,0.253087,0.0040435436377459,0.0082798865377833,0.3751547002656074,0.4172281973060734],[2023,"Task 2a",26,"SPIN",0,"LLM",0.327,0.245,0.24688500000000002,0.0025848294775109,0.0136043656711104,0.6005716154370411,0.042456731503959566],[2023,"Task 2c",1,"NLP-UNED",1,"DL",0.358,0.203,0.28532599999999997,1.64417332205699e-06,8.653543800302e-06,0.9997544563663585,0.9994113621800494],[2023,"Task 2c",2,"NLP-UNED",0,"DL",0.339,0.211,0.267471,1.64417332205699e-06,8.653543800302e-06,0.9997544563663585,0.9994113621800494],[2023,"Task 2c",3,"plncmm",0,"Classical ML",0.288,0.232,0.221184,1.24827359855602e-05,3.43816217949357e-05,0.9980795597847654,0.9976004527444263],[2023,"Task 2c",4,"I2C-UHU",0,"LLM",0.232,0.198,0.186064,0.0001872719288455,0.0005362482085875,0.9710691682126118,0.9622758187925182],[2023,"Task 2c",5,"SPIN",1,"Transformer",0.219,0.242,0.166002,0.0026961336223932,0.0141901769599645,0.5833716473630214,0.0012235235394294497],[2023,"Task 2c",6,"SPIN",0,"Transformer",0.19,0.245,0.14345,0.0026930808468577,0.0141741097203038,0.583843396567,0.0023544403499292654],[2023,"Task 2c",7,"SPIN",2,"Transformer",0.161,0.245,0.12155500000000001,0.0026994363787884,0.0142075598883603,0.5828612683055858,0.0],[2023,"Task 3a",1,"CIMAT-NLP-GTO",2,"Transformer",0.74,0.188,0.6008800000000001,0.0001250466244646,0.0002560555679021,0.9806849219644547,0.9819975989004283],[2023,"Task 3a",2,"NLP-UNED",1,"DL",0.65,0.285,0.46475000000000005,1.31055213234897e-06,6.89764280183979e-06,0.9998060112641376,0.9995349539107181],[2023,"Task 3a",3,"CIMAT-NLP",0,"LLM",0.614,0.25,0.4605,0.0060507578939109,0.0123900205655024,0.06497738242840567,0.12793023676567594],[2023,"Task 3a",4,"NLP-UNED",0,"DL",0.595,0.31,0.41054999999999997,1.31055213234897e-06,6.89764280183979e-06,0.9998060112641376,0.9995349539107181],[2023,"Task 3a",5,"CIMAT-NLP-GTO",0,"ML",0.593,0.283,0.42518100000000003,0.0001250466244646,0.0002560555679021,0.9806849219644547,0.9819975989004283],[2023,"Task 3a",6,"CIMAT-NLP-GTO",1,"Transformer",0.516,0.232,0.39628800000000003,0.0001250466244646,0.0002560555679021,0.9806849219644547,0.9819975989004283],[2023,"Task 3a",7,"CIMAT-NLP",1,"LLM",0.444,0.247,0.334332,0.0064712384411282,0.0132510304949626,0.0,0.06732675889415307],[2023,"Task 3a",8,"UPM",0,"LLM",0.402,0.231,0.309138,4.66679240365066e-07,2.45620652823675e-06,0.9999364159926947,0.9998475710777394],[2023,"Task 3a",8,"UPM",1,"LLM",0.402,0.231,0.309138,4.66679240365066e-07,2.45620652823675e-06,0.9999364159926947,0.9998475710777394],[2023,"Task 3a",8,"UPM",2,"LLM",0.402,0.231,0.309138,4.66679240365066e-07,2.45620652823675e-06,0.9999364159926947,0.9998475710777394],[2024,"Task 1",1,"ELiRF-UPV",2,"Transformer + ml",0.874,0.045,0.8346699999999999,0.0004820723572379,0.0022172197718628,0.8699131007352732,0.7999136398342845],[2024,"Task 1",2,"ELiRF-UPV",1,"Transformer + ml",0.84,0.074,0.77784,0.0004781649860843,0.0021992484021138,0.8709676806384543,0.8015355615215525],[2024,"Task 1",3,"ELiRF-UPV",0,"Transformer + ml",0.833,0.06,0.7830199999999999,0.0004781646077808,0.0021992466621631,0.8709677827406741,0.8015357185526422],[2024,"Task 1",4,"UnibucAI",0,"Transformer + other DL network",0.808,0.078,0.7449760000000001,2.968785179465e-05,0.0002139667713681,0.9920094128584299,0.9807078437244935],[2024,"Task 1",5,"UnibucAI",1,"Transformer + other DL network",0.795,0.069,0.740145,2.9694388106898e-05,0.0002140138799847,0.9920076487404931,0.9807035921572514],[2024,"Task 1",6,"UnibucAI",2,"Transformer + other DL network",0.793,0.068,0.739076,2.9700828888521e-05,0.0002140603000915,0.9920059104057936,0.9806994027282321],[2024,"Task 1",7,"UNED-GELP",0,"Transformer + other DL network",0.785,0.065,0.733975,0.0001839406346323,0.0008460074630549,0.9503773593893178,0.9236659754974081],[2024,"Task 1",8,"UNED-GELP",2,"Transformer + other DL network",0.766,0.149,0.651866,0.0001839406346323,0.0008460074630549,0.9503773593893178,0.9236659754974081],[2024,"Task 1",9,"Ixa-Med",1,"Transformer",0.749,0.124,0.656124,8.2013767568454e-05,0.0004230501311155,0.9778869102802557,0.9618380057345409],[2024,"Task 1",10,"UNED-GELP",1,"Transformer + other DL network",0.747,0.15,0.63495,0.0001839406346323,0.0008460074630549,0.9503773593893178,0.9236659754974081],[2024,"Task 1",11,"Ixa-Med",2,"Transformer",0.736,0.121,0.646944,8.2013767568454e-05,0.0004230501311155,0.9778869102802557,0.9618380057345409],[2024,"Task 1",12,"Ixa-Med",0,"Transformer",0.723,0.124,0.633348,8.2013767568454e-05,0.0004230501311155,0.9778869102802557,0.9618380057345409],[2024,"Task 1",13,"UMUTeam",2,"Transformer",0.675,0.166,0.5629500000000001,5.87318671686759e-05,0.0003029555261637,0.9841705785841608,0.9726765810360171],[2024,"Task 1",14,"UMUTeam",0,"Transformer",0.64,0.194,0.5158400000000001,5.87318671686759e-05,0.0003029555261637,0.9841705785841608,0.9726765810360171],[2024,"Task 1",15,"BUAP_01",1,"Transformer",0.632,0.134,0.547312,0.0009269813726704,0.0023183112068225,0.7498343859229082,0.7907901065116616],[2024,"Task 1",16,"UC3M-DAD",0,"Transformer",0.601,0.165,0.5018349999999999,9.7303317107073e-05,0.000214977576043,0.9737603374418234,0.9806166182894427],[2024,"Task 1",16,"UC3M-DAD",1,"Transformer",0.601,0.165,0.5018349999999999,9.7303317107073e-05,0.000214977576043,0.9737603374418234,0.9806166182894427],[2024,"Task 1",16,"UC3M-DAD",2,"Transformer",0.601,0.165,0.5018349999999999,9.7303317107073e-05,0.000214977576043,0.9737603374418234,0.9806166182894427],[2024,"Task 1",19,"NLP UNED MRES",0,"Transformer + ml",0.561,0.163,0.469557,0.0020584617131037,0.0094675870569848,0.4444535093798452,0.14556574623245666],[2024,"Task 1",20,"BUAP_01",0,"Transformer",0.411,0.24,0.31235999999999997,0.0009269813726704,0.0023183112068225,0.7498343859229082,0.7907901065116616],[2024,"Task 1",21,"BUAP_01",2,"Transformer",0.348,0.359,0.223068,0.0009269813726704,0.0023183112068225,0.7498343859229082,0.7907901065116616],[2024,"Task 1",22,"VerbaNex AI",1,"ML",0.303,0.439,0.16998299999999997,0.0015374171956752,0.0110804983762354,0.5850808148346962,0.0],[2024,"Task 1",22,"VerbaNex AI",2,"ML",0.303,0.439,0.16998299999999997,0.0015374171956752,0.0110804983762354,0.5850808148346962,0.0],[2024,"Task 1",24,"VerbaNex AI",0,"ML",0.271,0.458,0.146882,0.0037052262839329,0.0081861604402903,0.0,0.26121489536728615],[2024,"Task 1",25,"UMUTeam",1,"Transformer",0.269,0.501,0.13423100000000002,5.87318671686759e-05,0.0003029555261637,0.9841705785841608,0.9726765810360171],[2024,"Task 1",26,"NLP UNED MRES",1,"Transformer + ml",0.264,0.209,0.208824,0.0020584617131037,0.0094675870569848,0.4444535093798452,0.14556574623245666],[2024,"Task 1",27,"NLP UNED MRES",2,"Transformer + ml",0.237,0.225,0.183675,0.0020584617131037,0.0094675870569848,0.4444535093798452,0.14556574623245666],[2024,"Task 1",28,"Huerta",0,"Unkown",0.231,0.501,0.11526900000000001,0.0008066248912134,0.0020173086322275,0.7823179974286126,0.8179556821176222],[2024,"Task 1",28,"Huerta",1,"Unkown",0.231,0.501,0.11526900000000001,0.0008066248912134,0.0020173086322275,0.7823179974286126,0.8179556821176222],[2024,"Task 1",28,"Huerta",2,"Unkown",0.231,0.501,0.11526900000000001,0.0008066248912134,0.0020173086322275,0.7823179974286126,0.8179556821176222],[2024,"Task 2",1,"ELiRF-UPV",0,"Transformer + ml",0.874,0.045,0.8346699999999999,0.0004820723572379,0.0022172197718628,0.8699131007352732,0.7999136398342845],[2024,"Task 2",2,"UnibucAI",2,"Transformer + other DL network",0.808,0.078,0.7449760000000001,2.9726788371465e-05,0.0002142473957018,0.9919989040713724,0.9806825172914414],[2024,"Task 2",3,"UnibucAI",1,"Transformer + other DL network",0.793,0.068,0.739076,2.9720541387012e-05,0.0002142023723332,0.9920005901011865,0.9806865806644055],[2024,"Task 2",3,"UnibucAI",0,"Transformer + other DL network",0.793,0.068,0.739076,2.9713702543876e-05,0.000214153083311,0.9920024358706946,0.9806910290139285],[2024,"Task 2",5,"Ixa-Med",1,"Transformer",0.749,0.124,0.656124,8.2013767568454e-05,0.0004230501311155,0.9778869102802557,0.9618380057345409],[2024,"Task 2",6,"Ixa-Med",2,"Transformer",0.736,0.121,0.646944,8.2013767568454e-05,0.0004230501311155,0.9778869102802557,0.9618380057345409],[2024,"Task 2",7,"Ixa-Med",0,"Transformer",0.723,0.124,0.633348,8.2013767568454e-05,0.0004230501311155,0.9778869102802557,0.9618380057345409],[2024,"Task 2",8,"UMUTeam",2,"Transformer",0.675,0.166,0.5629500000000001,5.87318671686759e-05,0.0003029555261637,0.9841705785841608,0.9726765810360171],[2024,"Task 2",9,"UMUTeam",0,"Transformer",0.64,0.194,0.5158400000000001,5.87318671686759e-05,0.0003029555261637,0.9841705785841608,0.9726765810360171],[2024,"Task 2",10,"UC3M-DAD",0,"Transformer",0.601,0.165,0.5018349999999999,9.7303317107073e-05,0.000214977576043,0.9737603374418234,0.9806166182894427],[2024,"Task 2",10,"UC3M-DAD",1,"Transformer",0.601,0.165,0.5018349999999999,9.7303317107073e-05,0.000214977576043,0.9737603374418234,0.9806166182894427],[2024,"Task 2",10,"UC3M-DAD",2,"Transformer",0.601,0.165,0.5018349999999999,9.7303317107073e-05,0.000214977576043,0.9737603374418234,0.9806166182894427],[2024,"Task 2",13,"NLP UNED MRES",0,"Transformer + ml",0.55,0.156,0.4642,0.0020220694999281,0.0093002065105102,0.4542755854352284,0.1606718924052618],[2024,"Task 2",13,"NLP UNED MRES",1,"Transformer + ml",0.55,0.156,0.4642,0.0020220694999281,0.0093002065105102,0.4542755854352284,0.1606718924052618],[2024,"Task 2",13,"NLP UNED MRES",2,"Transformer + ml",0.55,0.156,0.4642,0.0020220694999281,0.0093002065105102,0.4542755854352284,0.1606718924052618],[2024,"Task 2",16,"UMUTeam",1,"Transformer",0.269,0.501,0.13423100000000002,5.87318671686759e-05,0.0003029555261637,0.9841705785841608,0.9726765810360171],[2024,"Task 3",1,"UnibucAI",0,"Transformer + other DL network",0.534,0.238,0.40690800000000005,1.9788575664456e-05,4.0486063453443e-05,0.9946811779026399,0.9963645313570566],[2024,"Task 3",2,"UnibucAI",1,"Transformer + other DL network",0.496,0.317,0.338768,1.9810757865518e-05,4.0531446709668e-05,0.9946751910376791,0.9963604355041229],[2024,"Task 3",3,"UnibucAI",2,"Transformer + other DL network",0.459,0.323,0.31074300000000005,1.98315789046539e-05,4.05740451223049e-05,0.9946695715435043,0.9963565909841856],[2024,"Task 3",4,"UNED-GELP",0,"Transformer",0.456,0.215,0.35796,0.0009971570048146,0.0022262360562588,0.7308943343017261,0.7990999173743556],[2024,"Task 3",5,"V team",0,"Transformer + ml",0.409,0.214,0.321474,8.15700865327608e-08,2.0400069658964e-07,1.0,1.0],[2024,"Task 3",5,"V team",1,"Transformer + ml",0.409,0.214,0.321474,8.15700865327608e-08,2.0400069658964e-07,1.0,1.0],[2024,"Task 3",5,"V team",2,"Transformer + ml",0.409,0.214,0.321474,8.15700865327608e-08,2.0400069658964e-07,1.0,1.0],[2024,"Task 3",8,"UNED-GELP",1,"Transformer",0.402,0.232,0.308736,0.0009975543020255,0.0022269446911429,0.7307871057744798,0.7990359628565348],[2024,"Task 3",9,"UNED-GELP",2,"Transformer",0.382,0.584,0.15891200000000003,0.0010135648056413,0.0022643979761626,0.7264659510417193,0.7956557922807076],[2024,"Task 3",10,"UNSL",1,"Unkown",0.236,0.691,0.072924,3.09120142768174e-07,0.0001300343758965,0.999938585379571,0.9882827684175497],[2024,"Task 3",10,"UNSL",2,"Unkown",0.236,0.691,0.072924,3.09718023695831e-07,0.0001302858802876,0.9999384240145033,0.9882600700683384],[2024,"Task 3",12,"UNSL",0,"Unkown",0.225,0.703,0.06682500000000001,3.08555759575639e-07,0.0001297969626514,0.9999387377037677,0.988304195036469],[2025,"Task 1",1,"UNSL",2,"Transformer",0.566701989874013,0.388765204723865,0.34638797476322064,1.66219177979127e-07,6.99217038300926e-05,0.9999999569774155,0.9942132445542435],[2025,"Task 1",2,"UNSL",0,"Transformer",0.562645342907266,0.283677100851333,0.4030357432238286,1.66038970362275e-07,6.98458977542433e-05,1.0,0.9942235758216498],[2025,"Task 1",3,"I2C-UHU-Rigel",1,"Transformer",0.551183279996839,0.432297991552451,0.31290785507691327,0.0041888408723793,0.007365,0.0,0.0],[2025,"Task 1",4,"ELiRF-UPV",1,"Transformer",0.539641943734015,0.401949879653801,0.3227329293939844,0.0001273344852366,0.0007315971573494,0.9696399335532231,0.9040364880099421],[2025,"Task 1",5,"ELiRF-UPV",2,"Transformer",0.533931664304833,0.394012256356267,0.3235560445120288,0.0001273344852366,0.0007315971573494,0.9696399335532231,0.9040364880099421],[2025,"Task 1",6,"ELiRF-UPV",0,"ML",0.532828282828282,0.409956893791977,0.3143916550754865,0.0001273344852366,0.0007315971573494,0.9696399335532231,0.9040364880099421],[2025,"Task 1",7,"PLN_PPM_ISB",2,"Transformer",0.531571451178984,0.340022437885191,0.35082523043893704,0.0026486107678948,0.0041231343039377,0.36771297981872464,0.4418192212938151],[2025,"Task 1",8,"UC3Mental",1,"ML",0.494736842105263,0.334328188266574,0.32933237001548427,9.07084152856992e-05,0.0005211629720522,0.9783840045082589,0.9327156118843632],[2025,"Task 1",9,"HULAT_UC3M",2,"ML",0.4875,0.471915557051133,0.25744116593757266,4.77961507118455e-06,2.74611609950308e-05,0.9988985595004835,1.0],[2025,"Task 1",10,"PLN_PPM_ISB",1,"ML",0.483508771929824,0.248109643185506,0.36354558304925316,0.0026486107678948,0.0041231343039377,0.36771297981872464,0.4418192212938151],[2025,"Task 1",11,"SoloResearch",2,"DL",0.475061256696706,0.487482277980942,0.24347731310170673,4.2443113445197e-05,0.0002438558658155,0.9899068139313102,0.9705085438634878],[2025,"Task 1",12,"SoloResearch",1,"DL",0.45494804973599,0.458384441483869,0.24640694205358282,4.2443113445197e-05,0.0002438558658155,0.9899068139313102,0.9705085438634878],[2025,"Task 1",13,"SoloResearch",0,"DL",0.445940746440938,0.423681441463996,0.25700392818131107,4.24354877749455e-05,0.0002438120527144,0.9899086344761256,0.9705145149529855],[2025,"Task 1",14,"UNSL",1,"Transformer",0.44361649279682,0.476337508430664,0.23230531791923315,1.66105073293017e-07,6.98737045909867e-05,0.9999999842186531,0.9942197861535671],[2025,"Task 1",15,"PLN_PPM_ISB",0,"ML",0.435736677115987,0.242461992716444,0.33008709408280307,0.0026486107678948,0.0041231343039377,0.36771297981872464,0.4418192212938151],[2025,"Task 1",15,"UC3Mental",2,"Transformer",0.435736677115987,0.248711085961875,0.327364134957051,9.07084152856992e-05,0.0005211629720522,0.9783840045082589,0.9327156118843632],[2025,"Task 1",17,"PUXai",0,"Transformer",0.40274414850686,0.302147167138366,0.2810561449539589,6.7487558431477e-05,0.0001465098069626,0.9839277284251914,0.9837753981846434],[2025,"Task 1",18,"PUXai",2,"Transformer",0.395746372490558,0.283146782365203,0.28369206048715545,6.7487558431477e-05,0.0001465098069626,0.9839277284251914,0.9837753981846434],[2025,"Task 1",19,"UC3Mental",0,"ML",0.385184104285227,0.28343750158477,0.27600848411645473,9.07084152856992e-05,0.0005211629720522,0.9783840045082589,0.9327156118843632],[2025,"Task 1",20,"I2C-UHU-Rigel",2,"Transformer",0.370944057600303,0.516210937597166,0.17945867783035346,0.0041888408723793,0.007365,0.0,0.0],[2025,"Task 1",21,"PUXai",1,"Transformer",0.366666666666666,0.261914849851746,0.27063122172102594,6.7487558431477e-05,0.0001465098069626,0.9839277284251914,0.9837753981846434],[2025,"Task 1",22,"purple_john",0,"ML",0.352907190503702,0.252671703952844,0.2637375293419207,3.40177746500713e-05,7.51573425662779e-05,0.991918270807343,0.993499703017897],[2025,"Task 1",23,"VerbaNexAI Lab",0,"Transformer + ML",0.34156378600823,0.249648437500358,0.25629292052456876,0.0004711438360434,0.0018155062253372,0.887559236320635,0.7563154208006014],[2025,"Task 1",23,"VerbaNexAI Lab",1,"Transformer + ML",0.34156378600823,0.249648437500358,0.25629292052456876,0.0004711438360434,0.0018155062253372,0.887559236320635,0.7563154208006014],[2025,"Task 1",23,"VerbaNexAI Lab",2,"Transformer + ML",0.34156378600823,0.249648437500358,0.25629292052456876,0.0004711438360434,0.0018155062253372,0.887559236320635,0.7563154208006014],[2025,"Task 1",23,"I2C-UHU-Rigel",0,"Transformer",0.34156378600823,0.249648437501698,0.25629292052411107,0.0041888408723793,0.007365,0.0,0.0],[2025,"Task 1",23,"wangkongqiang",2,"Transformer",0.34156378600823,0.249648437505181,0.25629292052292135,1.19747943230985e-05,3.42895064068228e-05,0.9971807896715807,0.9990693956704537],[2025,"Task 1",23,"wangkongqiang",1,"Transformer",0.34156378600823,0.249648437506653,0.2562929205224186,1.19747943230985e-05,3.42895064068228e-05,0.9971807896715807,0.9990693956704537],[2025,"Task 1",23,"wangkongqiang",0,"ML",0.34156378600823,0.249648437507285,0.25629292052220276,1.19747943230985e-05,3.42895064068228e-05,0.9971807896715807,0.9990693956704537],[2025,"Task 1",23,"purple_john",1,"ML",0.34156378600823,0.249648476213967,0.25629290730140186,3.40290375626573e-05,7.51822263391948e-05,0.9919155819109654,0.99349631172097],[2025,"Task 1",31,"HULAT_UC3M",0,"ML",0.338842975206611,0.255898439465595,0.25213358662735996,4.77961507118455e-06,2.74611609950308e-05,0.9988985595004835,1.0],[2025,"Task 1",31,"purple_john",2,"ML",0.338842975206611,0.255898475937241,0.2521335742691989,3.40455517034698e-05,7.52187119397661e-05,0.9919116393416638,0.9934913392633964],[2025,"Task 2",1,"MCDI",0,"ML",0.589111453518233,0.343085937515632,0.3869955981867334,5.64968574156307e-05,0.0001616357788679,0.9865516372872936,0.9817139478486134],[2025,"Task 2",1,"MCDI",1,"ML",0.589111453518233,0.343085937515632,0.3869955981867334,5.64928709381194e-05,0.0001616273111078,0.986552589014909,0.9817151018813601],[2025,"Task 2",1,"MCDI",2,"ML",0.589111453518233,0.343085937515632,0.3869955981867334,7.80866803998235e-05,0.0002074951726528,0.9813973047494723,0.975463978370957],[2025,"Task 2",4,"HULAT_UC3M",1,"ML",0.558,0.271,0.40678200000000003,4.77961507118455e-06,2.74611609950308e-05,0.9988985595004835,1.0],[2025,"Task 2",5,"ELiRF-UPV",1,"Transformer",0.539641943734015,0.401949879653801,0.3227329293939844,0.0001273344852366,0.0007315971573494,0.9696399335532231,0.9040364880099421],[2025,"Task 2",6,"ELiRF-UPV",2,"Transformer",0.533931664304833,0.394012256356267,0.3235560445120288,0.0001273344852366,0.0007315971573494,0.9696399335532231,0.9040364880099421],[2025,"Task 2",7,"ELiRF-UPV",0,"ML",0.532828282828282,0.409956893791977,0.3143916550754865,0.0001273344852366,0.0007315971573494,0.9696399335532231,0.9040364880099421],[2025,"Task 2",8,"PLN_PPM_ISB",2,"Transformer",0.531571451178984,0.340022437885191,0.35082523043893704,0.0026486107678948,0.0041231343039377,0.36771297981872464,0.4418192212938151],[2025,"Task 2",9,"UC3Mental",1,"ML",0.494736842105263,0.334328188266574,0.32933237001548427,9.07084152856992e-05,0.0005211629720522,0.9783840045082589,0.9327156118843632],[2025,"Task 2",10,"HULAT_UC3M",2,"ML",0.487,0.472,0.25713600000000003,4.77961507118455e-06,2.74611609950308e-05,0.9988985595004835,1.0],[2025,"Task 2",11,"PLN_PPM_ISB",1,"ML",0.483508771929824,0.248109643185506,0.36354558304925316,0.0026486107678948,0.0041231343039377,0.36771297981872464,0.4418192212938151],[2025,"Task 2",12,"SoloResearch",2,"DL",0.475061256696706,0.487482277980942,0.24347731310170673,4.2443113445197e-05,0.0002438558658155,0.9899068139313102,0.9705085438634878],[2025,"Task 2",13,"SoloResearch",1,"DL",0.45494804973599,0.458384441483869,0.24640694205358282,4.24354877749455e-05,0.0002438120527144,0.9899086344761256,0.9705145149529855],[2025,"Task 2",14,"SoloResearch",0,"DL",0.445940746440938,0.423681441463996,0.25700392818131107,4.24354877749455e-05,0.0002438120527144,0.9899086344761256,0.9705145149529855],[2025,"Task 2",15,"PLN_PPM_ISB",0,"ML",0.435736677115987,0.242461992716444,0.33008709408280307,0.0026486107678948,0.0041231343039377,0.36771297981872464,0.4418192212938151],[2025,"Task 2",15,"UC3Mental",2,"Transformer",0.435736677115987,0.248711085961875,0.327364134957051,9.07084152856992e-05,0.0005211629720522,0.9783840045082589,0.9327156118843632],[2025,"Task 2",17,"PUXai",2,"Transformer",0.399249061326658,0.276896782365175,0.28869828088299,7.40824042755471e-05,0.0001597225276075,0.9823532815878601,0.9819746962142957],[2025,"Task 2",18,"PUXai",0,"Transformer",0.389964922983071,0.299138970841817,0.2733112172575067,6.85039291454703e-05,0.0001473047598536,0.9836850811072648,0.9836670576486078],[2025,"Task 2",19,"UC3Mental",0,"ML",0.385184104285227,0.28343750158477,0.27600848411645473,9.07084152856992e-05,0.0005211629720522,0.9783840045082589,0.9327156118843632],[2025,"Task 2",20,"PUXai",1,"Transformer",0.366666666666666,0.261914849851746,0.27063122172102594,7.37320863750971e-05,0.0001550788546723,0.9824369161296621,0.9826075614075284],[2025,"Task 2",21,"VerbaNexAI Lab",0,"Transformer + ML",0.34156378600823,0.249648437500358,0.25629292052456876,0.0004711438360434,0.0018155062253372,0.887559236320635,0.7563154208006014],[2025,"Task 2",21,"VerbaNexAI Lab",1,"Transformer + ML",0.34156378600823,0.249648437500358,0.25629292052456876,0.0004711438360434,0.0018155062253372,0.887559236320635,0.7563154208006014],[2025,"Task 2",21,"VerbaNexAI Lab",2,"Transformer + ML",0.34156378600823,0.249648437500358,0.25629292052456876,0.0004711438360434,0.0018155062253372,0.887559236320635,0.7563154208006014],[2025,"Task 2",21,"I2C-UHU-Rigel",0,"Transformer",0.34156378600823,0.249648437500787,0.2562929205244222,0.0041888408723793,0.007365,0.0,0.0],[2025,"Task 2",21,"I2C-UHU-Rigel",1,"Transformer",0.34156378600823,0.249648437500787,0.2562929205244222,0.0041888408723793,0.007365,0.0,0.0],[2025,"Task 2",21,"I2C-UHU-Rigel",2,"Transformer",0.34156378600823,0.249648437500787,0.2562929205244222,0.0041888408723793,0.007365,0.0,0.0],[2025,"Task 2",27,"HULAT_UC3M",0,"ML",0.339,0.256,0.252216,4.77961507118455e-06,2.74611609950308e-05,0.9988985595004835,1.0]]};
+const C = DATA.columns, rows = DATA.rows.map(r => Object.fromEntries(C.map((c, i) => [c, r[i]])));
+const $ = id => document.getElementById(id);
+const years = [...new Set(rows.map(r => r.year))].sort();
+$("year").innerHTML = years.map(y => `<option>${y}</option>`).join("");
+
+function fillTasks() {
+  const y = +$("year").value;
+  const tasks = [...new Set(rows.filter(r => r.year === y).map(r => r.task))].sort();
+  $("task").innerHTML = tasks.map(t => `<option>${t}</option>`).join("");
+}
+function rank(list, key) {           // "min" ranking: ties share the best position
+  const sorted = [...list].sort((a, b) => b[key] - a[key]);
+  const pos = new Map();
+  sorted.forEach((r, i) => { if (i && sorted[i - 1][key] === r[key]) pos.set(r, pos.get(sorted[i - 1])); else pos.set(r, i + 1); });
+  return pos;
+}
+const fmt = (x, d = 3) => Number(x).toFixed(d);
+const sci = x => Number(x).toExponential(1);
+
+function render() {
+  const y = +$("year").value, t = $("task").value, a = +$("alpha").value, by = $("score").value;
+  $("alphav").textContent = a.toFixed(2);
+  const list = rows.filter(r => r.year === y && r.task === t).map(r => ({
+    ...r, co2: a * r.P + (1 - a) * r.E_CO2, energy: a * r.P + (1 - a) * r.E_energy, f1: r.Macro_F1 }));
+  const pos = rank(list, by);
+  list.sort((p, q) => pos.get(p) - pos.get(q) || p.Rank - q.Rank);
+  const max = Math.max(...list.map(r => r[by]));
+  $("lb").querySelector("thead").innerHTML = `<tr><th>#</th><th>Δ</th><th class="l">Team</th><th>Run</th><th class="l">Model family</th>
+    <th class="l">${by === "f1" ? "Macro-F1" : by === "co2" ? "GED (CO₂)" : "GED (energy)"}</th><th>Macro-F1</th><th>ERDE30</th><th>P</th><th>CO₂/pred. (kg)</th><th>Energy/pred. (kWh)</th></tr>`;
+  $("lb").querySelector("tbody").innerHTML = list.map(r => {
+    const p = pos.get(r), d = r.Rank - p;
+    const delta = by === "f1" || d === 0 ? "–" : d > 0 ? `<span class="up">▲${d}</span>` : `<span class="down">▼${-d}</span>`;
+    return `<tr><td>${p}</td><td>${delta}</td><td class="l">${r.Team}</td><td>${r.Run}</td><td class="l">${r.Algoritmo}</td>
+      <td class="l"><span class="bar" style="width:${Math.max(2, 70 * r[by] / max)}px"></span>${fmt(r[by])}</td>
+      <td>${fmt(r.Macro_F1)}</td><td>${fmt(r.ERDE30)}</td><td>${fmt(r.P)}</td><td>${sci(r.emissions_mean)}</td><td>${sci(r.energy_consumed_mean)}</td></tr>`;
+  }).join("");
+}
+$("year").onchange = () => { fillTasks(); render(); };
+["task", "score", "alpha"].forEach(id => $(id).oninput = render);
+fillTasks(); render();
+
+document.querySelectorAll(".copy").forEach(b => b.onclick = async () => {
+  try { await navigator.clipboard.writeText($(b.dataset.target).textContent); b.textContent = "Copied"; }
+  catch (e) { b.textContent = "Select and copy"; }
+  setTimeout(() => b.textContent = "Copy", 1500);
+});
+</script>
+</body>
+</html>
